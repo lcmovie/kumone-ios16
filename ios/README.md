@@ -21,7 +21,7 @@ These rules files are **starting points** - feel free to:
 ### What Makes These Rules Opinionated
 - **No ViewModels**: Embraces pure SwiftUI state management patterns
 - **Swift 6+ Concurrency**: Enforces modern async/await over legacy patterns
-- **Latest APIs**: Recommends iOS 18+ features with optional iOS 26 guidelines
+- **iOS 16 compatibility**: Uses iOS 16-safe SwiftUI and Combine-based observation APIs
 - **Testing First**: Promotes Swift Testing framework over XCTest
 - **Performance Focus**: Emphasizes @Observable over @Published for better performance
 

@@ -8,102 +8,84 @@
 
 <img src="docs/icon.png" width="140" alt="Kumone" />
 
-# Kumone
+# Kumone iOS 16
 
-**雲の音 — 原生 macOS 网易云音乐客户端**
+**适配 iOS 16 的原生网易云音乐客户端**
 
-SwiftUI 编写 · 直连网易云真实 API · Sparkle 自动更新
-
-[![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#构建)
-[![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](Package.swift)
+[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#安装)
+[![Upstream](https://img.shields.io/badge/upstream-missuo%2Fkumone-black?logo=github)](https://github.com/missuo/kumone)
 [![License](https://img.shields.io/badge/license-LGPL--3.0--only-orange)](LICENSE)
-
-<table>
-  <tr>
-    <td><img src="docs/screenshot-home.png" alt="推荐" /></td>
-    <td><img src="docs/screenshot-nowplaying.png" alt="沉浸播放页" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshot-daily.png" alt="每日推荐" /></td>
-    <td><img src="docs/screenshot-lyrics.png" alt="歌词面板" /></td>
-  </tr>
-</table>
 
 </div>
 
-## 名字由来
+## 项目说明
 
-**Kumone** 取自日语 **雲の音**（*kumo no ne*，「云的声音」），缩合为一个词 —— **雲音**（假名写作 くもね，读作 *kumone*）。呼应网易「云」音乐的「云」字：从云端飘落到你耳边的音乐。
+本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
 
-## 功能
+主要兼容改造包括：将 iOS 17 Observation 状态管理回退至 `ObservableObject` / `@Published`，替换 iOS 17/18 专属 SwiftUI API，并使用 Xcode 16.4 对 iPhoneOS arm64 目标进行完整构建。
 
-- 🔐 **扫码登录** — 网易云 App 扫码，Cookie 本地持久化，自动续期
-- 🏠 **推荐** — 每日推荐、私人漫游、心动模式、推荐歌单、雷达歌单（私人雷达系列，按账号个性化）、排行榜、新碟上架、推荐歌手
-- 🧭 **精选** — 分类歌单（精品 / 官方 / 排行榜 / 场景分类）无限滚动
-- 🎵 **播放** — AVPlayer 引擎，标准 ~ Hi-Res 音质可选（黑胶 VIP 可播无损，自动回落），随机 / 单曲循环 / 列表循环，下一首播放队列，灰色歌曲识别
-- 🔓 **灰色歌曲解锁** — 原生实现 UnblockNeteaseMusic 核心音源（pyncmd / 酷我 / 酷狗），无版权或试听歌曲自动匹配第三方音源
-- 🖼 **沉浸播放页** — 封面取色渐变背景 + 大封面 + 大字同步歌词（点击播放条封面进入，Esc 退出）
-- 📻 **私人漫游** — 沉浸式 FM 页面，不喜欢 / 切歌
-- 📝 **歌词** — 侧边玻璃面板，逐行同步 + 翻译，点击跳转
-- 🪟 **桌面歌词** — LyricsX 风格悬浮置顶歌词（含翻译），可拖动、位置持久化，所有空间与全屏应用上可见
-- 📚 **音乐库** — 我喜欢的音乐、创建 / 收藏的歌单、收藏专辑、关注歌手、最近播放、音乐云盘
-- ✏️ **歌单管理** — 新建 / 删除 / 收藏歌单、添加 / 移除歌曲、红心
-- 🔍 **搜索** — 综合 / 单曲 / 歌手 / 专辑 / 歌单，热搜词占位
-- ⌨️ **系统集成** — 媒体键 / 控制中心（Now Playing）、听歌打卡、退出后恢复播放队列
-- 🌐 **多语言** — 简体中文与英文界面，跟随系统语言；Sparkle 更新说明双语
+本仓库专注于 iOS 16 兼容版本。项目名称、图标、业务实现及上游版权仍归原项目作者及对应贡献者所有。
+
+## 主要功能
+
+- 网易云音乐 App 扫码登录，Cookie 本地保存和自动续期
+- 每日推荐、推荐歌单、雷达歌单、排行榜、新碟和推荐歌手
+- 私人 FM / 私人漫游、红心歌曲与听歌打卡
+- AVPlayer 音频播放，支持播放队列、随机、单曲循环和列表循环
+- 标准至 Hi-Res 音质选择及不可用音质自动回落
+- 灰色歌曲识别和第三方音源匹配
+- 沉浸式播放页、同步歌词、歌词翻译与点击跳转
+- 我喜欢的音乐、创建/收藏歌单、收藏专辑、关注歌手、最近播放和音乐云盘
+- 新建、删除、收藏歌单，以及添加、移除和收藏歌曲
+- 综合、单曲、歌手、专辑和歌单搜索
+- 后台音频、锁屏和控制中心 Now Playing 控制
+- iPhone 与 iPad 界面，支持简体中文和英文
+
+## 实机验证
+
+以下环境已由用户实机验证通过：
+
+- 设备：iPhone 13
+- 系统：iOS 16.0
+- 安装方式：TrollStore
+- 架构：arm64
+- 结果：IPA 可正常安装、启动和使用主要功能
+
+> 实机验证针对 Releases 中提供的 IPA。不同账号、网络环境和网易云接口状态可能影响登录、推荐或音源解析结果。
 
 ## 安装
 
-要求 macOS 15+（Universal：Apple Silicon 与 Intel 均支持）。
+1. 从 [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest) 下载 `Kumone-iOS16-v0.2.3.ipa`。
+2. 在 iOS 16 设备上使用 TrollStore 打开并安装。
+3. 首次启动后使用网易云音乐 App 扫码登录。
 
-### Homebrew
-
-```bash
-brew install owo-network/brew/kumone --cask
-```
-
-### 手动下载
-
-从 [Releases](https://github.com/missuo/kumone/releases/latest) 下载最新的
-`Kumone-x.y.z.zip`，解压后拖入「应用程序」。
-
-应用已使用 Developer ID 签名并通过 Apple 公证，内置 Sparkle 自动更新
-（菜单栏 Kumone → 检查更新…）。
+IPA 为未附带开发者描述文件的 arm64 iPhoneOS 构建，由 TrollStore 在安装时处理签名。
 
 ## 构建
 
-要求 macOS 15+、Xcode 26+。
+要求 macOS、Xcode 16.4 或兼容版本：
 
 ```bash
-swift build                    # 编译
-Scripts/build-app.sh           # 打包 .app（输出 .build/app/Kumone.app）
-Scripts/compile_and_run.sh     # 杀进程 → 重新打包 → 启动
+xcodebuild \
+  -workspace ios/KumoneIOS.xcworkspace \
+  -scheme KumoneIOS \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  CODE_SIGNING_ALLOWED=NO \
+  build
 ```
 
-## 架构
+工程的最低系统版本在以下位置统一设置为 iOS 16.0：
 
-```
-Sources/Kumone/
-├── Core/
-│   ├── API/            # NeteaseCrypto（weapi/eapi 加密）、NeteaseClient（传输 + Cookie）、NeteaseAPI（约 50 个端点）
-│   ├── Models/         # 统一 Track 模型（兼容新旧两种 JSON 格式）、歌词解析器
-│   ├── Player/         # PlayerService（队列 / 随机 / 循环 / FM / URL 解析）、UnblockService、NowPlayingManager
-│   └── Storage/        # AccountStore、SettingsManager、两级图片缓存
-├── DesignSystem/       # 设计 token、按钮样式（hover 缩放 / 行高亮 / chip）、骨架屏、卡片、跑马灯、封面取色
-└── Features/           # 各页面 + 播放条 + 沉浸播放页 + 歌词/队列面板
-```
+- `Package.swift`
+- `ios/KumoneIOSPackage/Package.swift`
+- `ios/project.yml`
+- `ios/Config/Shared.xcconfig`
 
-不依赖任何第三方 API 服务器：weapi（AES-CBC 双层 + RSA）与 eapi（AES-ECB + MD5 摘要）加密为原生 Swift 实现，请求直达 `music.163.com` / `interface.music.163.com`。
+## 上游与协议
 
-## Credits
+- 原项目：[missuo/kumone](https://github.com/missuo/kumone)
+- 当前兼容版本基线：Kumone `v0.2.3`
+- 本项目继续采用 [LGPL-3.0-only](LICENSE) 协议，并保留 [GPL-3.0](COPYING) 文本
 
-Kumone 是从零编写的 Swift 实现，未复制以下项目的代码，但深度参考了它们的设计与实现思路，在此致谢：
-
-- [YesPlayMusic](https://github.com/qier222/YesPlayMusic)（MIT，© qier222）— 功能设计、网易云 API 端点与行为逻辑的参考
-- [kaset](https://github.com/sozercan/kaset)（MIT，© sozercan）— UI 设计系统、动效与 SwiftPM 打包方案的参考
-- [UnblockNeteaseMusic/server](https://github.com/UnblockNeteaseMusic/server)（LGPL-3.0-only）— 灰色歌曲第三方音源的接口与匹配策略参考（`UnblockService.swift` 为独立的 Swift 重新实现）
-- [LyricsX](https://github.com/ddddxxx/LyricsX)（MPL-2.0，© ddddxxx）— 桌面歌词窗口的设计参考（窗口配置、屏幕比例定位；`DesktopLyrics.swift` 为独立的 SwiftUI 实现）
-
-## 协议与说明
-
-本项目以 [LGPL-3.0-only](LICENSE) 协议开源（随附 [GPL-3.0](COPYING) 文本）。仅供学习交流，音乐数据与版权归网易云音乐及各音源平台所有。不支持下载、无社交功能。
+仅供学习和个人使用。音乐数据与版权归网易云音乐及对应音源平台所有。

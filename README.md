@@ -8,109 +8,79 @@
 
 <img src="docs/icon.png" width="140" alt="Kumone" />
 
-# Kumone
+# Kumone iOS 16
 
-**雲の音 — Native macOS client for NetEase Cloud Music**
+**Native NetEase Cloud Music client adapted for iOS 16**
 
-Built with SwiftUI · Talks directly to NetEase's real API · Sparkle auto-updates
-
-[![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#building)
-[![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](Package.swift)
+[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#installation)
+[![Upstream](https://img.shields.io/badge/upstream-missuo%2Fkumone-black?logo=github)](https://github.com/missuo/kumone)
 [![License](https://img.shields.io/badge/license-LGPL--3.0--only-orange)](LICENSE)
-
-<table>
-  <tr>
-    <td><img src="docs/screenshot-home.png" alt="Home" /></td>
-    <td><img src="docs/screenshot-nowplaying.png" alt="Now Playing" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshot-daily.png" alt="Daily Recommendations" /></td>
-    <td><img src="docs/screenshot-lyrics.png" alt="Lyrics Panel" /></td>
-  </tr>
-</table>
 
 </div>
 
-## About the Name
+## About this fork
 
-**Kumone** comes from the Japanese **雲の音** (*kumo no ne*, "the sound of clouds"), contracted into one word — **雲音** (くもね, *kumone*). It is a nod to the "cloud" in NetEase **Cloud** Music: the music drifting down to you from the cloud.
+This project is modified from [missuo/kumone](https://github.com/missuo/kumone). It retains the main features of the upstream project while lowering the minimum iOS requirement from iOS 18 to **iOS 16.0**.
 
-## Features
+The compatibility work replaces iOS 17 Observation state management with `ObservableObject` / `@Published`, substitutes iOS 17/18-only SwiftUI APIs, and validates the complete arm64 iPhoneOS build using Xcode 16.4.
 
-- 🔐 **QR code login** — scan with the NetEase Cloud Music app; cookies are persisted locally and auto-refreshed
-- 🏠 **Home** — daily recommendations, Personal FM, Heartbeat Mode, recommended playlists, radar playlists (Personal Radar family, personalized per account), charts, new albums, recommended artists
-- 🧭 **Explore** — category playlists (curated / official / charts / mood) with infinite scrolling
-- 🎵 **Playback** — AVPlayer engine, Standard to Hi-Res quality (lossless with 黑胶 VIP, automatic fallback), shuffle / repeat one / repeat all, play-next queue, gray track detection
-- 🔓 **Gray track unblocking** — native implementation of UnblockNeteaseMusic's core sources (pyncmd / Kuwo / Kugou); unavailable or trial-only tracks automatically resolve from third-party sources
-- 🖼 **Immersive now-playing page** — artwork-tinted gradient backdrop, large artwork, big synced lyrics (click the player-bar artwork to open, Esc to close)
-- 📻 **Personal FM** — immersive roaming page with trash / skip
-- 📝 **Lyrics** — glass side panel with line-synced lyrics + translation, click to seek
-- 🪟 **Desktop lyrics** — LyricsX-style floating always-on-top lyric line with translation; draggable, persisted position, visible across Spaces and full-screen apps
-- 📚 **Library** — liked songs, created / subscribed playlists, saved albums, followed artists, recently played, cloud disk
-- ✏️ **Playlist management** — create / delete / subscribe playlists, add / remove tracks, heart songs
-- 🔍 **Search** — aggregate / songs / artists / albums / playlists, trending keyword placeholder
-- ⌨️ **System integration** — media keys / Control Center (Now Playing), scrobbling, playback queue restored across launches
-- 🌐 **Localization** — English and Simplified Chinese, following the system language; bilingual release notes in Sparkle updates
+This repository focuses on the iOS 16-compatible edition. The original name, artwork, business logic, and upstream copyrights remain with the upstream author and contributors.
+
+## Main features
+
+- NetEase Cloud Music QR-code login with local cookie persistence and refresh
+- Daily recommendations, playlists, radar playlists, charts, new albums, and artists
+- Personal FM, liked tracks, and scrobbling
+- AVPlayer playback with queue, shuffle, repeat-one, and repeat-all
+- Standard through Hi-Res quality selection with automatic fallback
+- Gray-track detection and third-party source matching
+- Immersive now-playing screen with synced and translated lyrics
+- Liked songs, playlists, albums, artists, recents, and cloud disk
+- Playlist creation, removal, subscription, and track management
+- Search across tracks, artists, albums, and playlists
+- Background audio and lock-screen / Control Center Now Playing integration
+- iPhone and iPad layouts with Simplified Chinese and English localization
+
+## Device verification
+
+The release IPA has been verified by the user on real hardware:
+
+- Device: iPhone 13
+- OS: iOS 16.0
+- Installation: TrollStore
+- Architecture: arm64
+- Result: installation, launch, and main features work successfully
+
+Account, network, and NetEase API conditions may still affect login, recommendations, or source resolution.
 
 ## Installation
 
-Requires macOS 15+ (Universal: Apple Silicon and Intel).
+1. Download `Kumone-iOS16-v0.2.3.ipa` from [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest).
+2. Open and install it with TrollStore on an iOS 16 device.
+3. Launch the app and scan the login QR code with NetEase Cloud Music.
 
-### Homebrew
-
-```bash
-brew install owo-network/brew/kumone --cask
-```
-
-### Manual download
-
-Download the latest `Kumone-x.y.z.zip` from
-[Releases](https://github.com/missuo/kumone/releases/latest), unzip, and drag
-it into Applications.
-
-The app is signed with a Developer ID certificate and notarized by Apple, with
-built-in Sparkle automatic updates (menu bar: Kumone → Check for Updates…).
+The IPA is an arm64 iPhoneOS build without a developer provisioning profile; TrollStore handles signing during installation.
 
 ## Building
 
-Requires macOS 15+ and Xcode 26+.
+Requires macOS and Xcode 16.4 or a compatible version:
 
 ```bash
-swift build                    # compile
-Scripts/build-app.sh           # package the .app (outputs .build/app/Kumone.app)
-Scripts/compile_and_run.sh     # kill → repackage → relaunch
+xcodebuild \
+  -workspace ios/KumoneIOS.xcworkspace \
+  -scheme KumoneIOS \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  CODE_SIGNING_ALLOWED=NO \
+  build
 ```
 
-## Architecture
+The iOS 16.0 deployment target is defined consistently in `Package.swift`, `ios/KumoneIOSPackage/Package.swift`, `ios/project.yml`, and `ios/Config/Shared.xcconfig`.
 
-```
-Sources/Kumone/
-├── Core/
-│   ├── API/            # NeteaseCrypto (weapi/eapi encryption), NeteaseClient (transport + cookies), NeteaseAPI (~50 endpoints)
-│   ├── Models/         # unified Track model (tolerates both JSON shapes), lyrics parser
-│   ├── Player/         # PlayerService (queue / shuffle / repeat / FM / URL resolution), UnblockService, NowPlayingManager
-│   └── Storage/        # AccountStore, SettingsManager, two-tier image cache
-├── DesignSystem/       # design tokens, button styles (hover scale / row highlight / chips), skeletons, cards, marquee, artwork palette
-└── Features/           # pages + player bar + immersive now-playing + lyrics/queue panels
-```
+## Upstream and license
 
-No third-party API server involved: weapi (double AES-CBC + RSA) and eapi
-(AES-ECB + MD5 digest) encryption are implemented natively in Swift, and
-requests go straight to `music.163.com` / `interface.music.163.com`.
+- Upstream: [missuo/kumone](https://github.com/missuo/kumone)
+- Compatibility baseline: Kumone `v0.2.3`
+- License: [LGPL-3.0-only](LICENSE), with the [GPL-3.0](COPYING) text included
 
-## Credits
-
-Kumone is written from scratch in Swift. No code was copied from the projects
-below, but their design and implementation ideas were referenced extensively:
-
-- [YesPlayMusic](https://github.com/qier222/YesPlayMusic) (MIT, © qier222) — feature design, NetEase API endpoints and behavior
-- [kaset](https://github.com/sozercan/kaset) (MIT, © sozercan) — UI design system, motion, and SwiftPM packaging approach
-- [UnblockNeteaseMusic/server](https://github.com/UnblockNeteaseMusic/server) (LGPL-3.0-only) — third-party source endpoints and matching strategy for gray tracks (`UnblockService.swift` is an independent Swift reimplementation)
-- [LyricsX](https://github.com/ddddxxx/LyricsX) (MPL-2.0, © ddddxxx) — desktop lyrics window design reference (window configuration, screen-factor positioning; `DesktopLyrics.swift` is an independent SwiftUI implementation)
-
-## License
-
-Licensed under [LGPL-3.0-only](LICENSE) (the [GPL-3.0](COPYING) text is
-included alongside). For learning and personal use only — all music data and
-rights belong to NetEase Cloud Music and the respective source platforms. No
-downloading, no social features.
+For learning and personal use only. Music data and rights belong to NetEase Cloud Music and the respective source platforms.
