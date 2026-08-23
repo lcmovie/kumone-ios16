@@ -2,10 +2,10 @@ import SwiftUI
 
 #if os(iOS)
 public struct IOSMainWindow: View {
-    @State private var player = PlayerService.shared
-    @State private var account = AccountStore.shared
-    @State private var settings = SettingsManager.shared
-    @State private var toasts = ToastCenter.shared
+    @StateObject private var player = PlayerService.shared
+    @StateObject private var account = AccountStore.shared
+    @StateObject private var settings = SettingsManager.shared
+    @StateObject private var toasts = ToastCenter.shared
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var selectedTab: IOSTab = .home
@@ -28,10 +28,10 @@ public struct IOSMainWindow: View {
                 tabInterface
             }
         }
-        .environment(player)
-        .environment(account)
-        .environment(settings)
-        .environment(toasts)
+        .environmentObject(player)
+        .environmentObject(account)
+        .environmentObject(settings)
+        .environmentObject(toasts)
         .tint(Theme.accent)
         .preferredColorScheme(settings.appearance.colorScheme)
         .environment(\.openLogin, { showLogin = true })
@@ -40,14 +40,14 @@ public struct IOSMainWindow: View {
         }
         .sheet(isPresented: $showLogin) {
             LoginSheet()
-                .environment(account)
-                .environment(toasts)
+                .environmentObject(account)
+                .environmentObject(toasts)
         }
-        .fullScreenCover(isPresented: Bindable(player).showNowPlaying) {
+        .fullScreenCover(isPresented: $player.showNowPlaying) {
             NowPlayingView()
-                .environment(player)
-                .environment(account)
-                .environment(settings)
+                .environmentObject(player)
+                .environmentObject(account)
+                .environmentObject(settings)
         }
         .overlay(alignment: .top) {
             if let toast = toasts.current {
@@ -56,7 +56,7 @@ public struct IOSMainWindow: View {
                     .padding(.top, 8)
             }
         }
-        .animation(.spring(duration: 0.3), value: toasts.current)
+        .animation(.spring(response: 0.3, dampingFraction: 0.82), value: toasts.current)
     }
 
     private var tabInterface: some View {
@@ -126,8 +126,8 @@ enum IOSTab: Hashable {
 // MARK: - Mini player bar for iOS
 
 struct IOSMiniPlayerBar: View {
-    @Environment(PlayerService.self) private var player
-    @Environment(AccountStore.self) private var account
+    @EnvironmentObject private var player: PlayerService
+    @EnvironmentObject private var account: AccountStore
 
     var body: some View {
         Button {
@@ -191,7 +191,7 @@ struct IOSMiniPlayerBar: View {
 
 struct IOSLibraryView: View {
     @Binding var showLogin: Bool
-    @Environment(AccountStore.self) private var account
+    @EnvironmentObject private var account: AccountStore
     @State private var showSettings = false
     @State private var showNewPlaylist = false
     @State private var newPlaylistName = ""
@@ -330,7 +330,7 @@ struct IOSLibraryView: View {
         }
         .navigationTitle("我的")
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     showSettings = true
                 } label: {
@@ -343,7 +343,7 @@ struct IOSLibraryView: View {
                 SettingsView()
                     .navigationTitle("设置")
                     .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
+                        ToolbarItem(placement: .navigationBarTrailing) {
                             Button("完成") {
                                 showSettings = false
                             }

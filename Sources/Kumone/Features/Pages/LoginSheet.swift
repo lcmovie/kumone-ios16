@@ -15,7 +15,7 @@ struct LoginSheet: View {
     @State private var qrImage: PlatformImage?
     @State private var pollTask: Task<Void, Never>?
 
-    @Environment(AccountStore.self) private var account
+    @EnvironmentObject private var account: AccountStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

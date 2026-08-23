@@ -3,9 +3,9 @@ import SwiftUI
 /// Immersive full-window now-playing page: artwork-tinted gradient backdrop,
 /// large artwork on the left, big synced lyrics on the right.
 struct NowPlayingView: View {
-    @Environment(PlayerService.self) private var player
-    @Environment(AccountStore.self) private var account
-    @Environment(SettingsManager.self) private var settings
+    @EnvironmentObject private var player: PlayerService
+    @EnvironmentObject private var account: AccountStore
+    @EnvironmentObject private var settings: SettingsManager
 
     @State private var artworkImage: PlatformImage?
     @State private var colors: ArtworkColors = .fallback
@@ -257,7 +257,7 @@ struct NowPlayingView: View {
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                         .font(.system(size: 21, weight: .bold))
                         .foregroundStyle(.black.opacity(0.85))
-                        .contentTransition(.symbolEffect(.replace))
+                        .contentTransition(.opacity)
                 }
             }
             .buttonStyle(.pressable)
@@ -327,7 +327,7 @@ struct NowPlayingView: View {
                         startPoint: .top, endPoint: .bottom
                     )
                 )
-                .onChange(of: player.progress) {
+                .onChange(of: player.progress) { _ in
                     let index = lyrics.activeIndex(at: player.progress + 0.2)
                     guard index != activeIndex else { return }
                     activeIndex = index
@@ -336,7 +336,7 @@ struct NowPlayingView: View {
                         proxy.scrollTo(index, anchor: .center)
                     }
                 }
-                .onChange(of: player.currentTrack?.id) {
+                .onChange(of: player.currentTrack?.id) { _ in
                     activeIndex = nil
                 }
                 .simultaneousGesture(
@@ -397,7 +397,7 @@ struct NowPlayingView: View {
 // MARK: - Scrubber (white-on-dark variant)
 
 struct NowPlayingScrubber: View {
-    @Environment(PlayerService.self) private var player
+    @EnvironmentObject private var player: PlayerService
 
     @State private var isHovering = false
     @State private var isDragging = false
@@ -472,7 +472,7 @@ struct NowPlayingScrubber: View {
 struct MiniLyricsView: View {
     let onOpen: () -> Void
 
-    @Environment(PlayerService.self) private var player
+    @EnvironmentObject private var player: PlayerService
 
     private var lines: (previous: LyricLine?, current: LyricLine?, next: LyricLine?) {
         guard let lyrics = player.lyrics, !lyrics.isEmpty else { return (nil, nil, nil) }

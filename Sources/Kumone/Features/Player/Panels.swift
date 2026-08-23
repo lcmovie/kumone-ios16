@@ -3,8 +3,8 @@ import SwiftUI
 // MARK: - Lyrics panel
 
 struct LyricsPanel: View {
-    @Environment(PlayerService.self) private var player
-    @Environment(SettingsManager.self) private var settings
+    @EnvironmentObject private var player: PlayerService
+    @EnvironmentObject private var settings: SettingsManager
 
     @State private var activeIndex: Int?
     @State private var isUserScrolling = false
@@ -68,7 +68,7 @@ struct LyricsPanel: View {
                     }
                     .padding(.horizontal, 20)
                 }
-                .onChange(of: player.progress) {
+                .onChange(of: player.progress) { _ in
                     let index = lyrics.activeIndex(at: player.progress + 0.2)
                     guard index != activeIndex else { return }
                     activeIndex = index
@@ -77,7 +77,7 @@ struct LyricsPanel: View {
                         proxy.scrollTo(index, anchor: .center)
                     }
                 }
-                .onChange(of: player.currentTrack?.id) {
+                .onChange(of: player.currentTrack?.id) { _ in
                     activeIndex = nil
                     proxy.scrollTo(0, anchor: .top)
                 }
@@ -136,7 +136,7 @@ struct LyricsPanel: View {
 // MARK: - Queue panel
 
 struct QueuePanel: View {
-    @Environment(PlayerService.self) private var player
+    @EnvironmentObject private var player: PlayerService
 
     var body: some View {
         VStack(spacing: 0) {
@@ -210,7 +210,7 @@ private struct QueueRow: View {
     let track: Track
     let isCurrent: Bool
 
-    @Environment(PlayerService.self) private var player
+    @EnvironmentObject private var player: PlayerService
     @State private var isHovering = false
 
     var body: some View {

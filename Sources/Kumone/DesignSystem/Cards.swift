@@ -131,15 +131,17 @@ struct ErrorStateView: View {
     let retry: () -> Void
 
     var body: some View {
-        ContentUnavailableView {
+        VStack(spacing: 12) {
             Label("加载失败", systemImage: "wifi.exclamationmark")
-        } description: {
+                .font(.headline)
             Text(message)
-        } actions: {
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
             Button("重试", action: retry)
                 .buttonStyle(.borderedProminent)
                 .tint(Theme.accent)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
