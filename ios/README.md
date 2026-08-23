@@ -1,125 +1,67 @@
-# KumoneIOS - iOS App
+# Kumone iOS 工程说明
 
-A modern iOS application using a **workspace + SPM package** architecture for clean separation between app shell and feature code.
+这是 Kumone 的 iOS 16 兼容工程，采用 Xcode Workspace 与 Swift Package Manager 组织代码。
 
-## AI Assistant Rules Files
+## 系统要求
 
-This template includes **opinionated rules files** for popular AI coding assistants. These files establish coding standards, architectural patterns, and best practices for modern iOS development using the latest APIs and Swift features.
+- 最低系统：iOS 16.0
+- 推荐构建环境：Xcode 16.4
+- 设备架构：arm64
+- 界面框架：SwiftUI
+- 状态管理：Combine、`ObservableObject`、`@Published`
+- 并发：Swift Concurrency
 
-### Included Rules Files
-- **Claude Code**: `CLAUDE.md` - Claude Code rules
-- **Cursor**: `.cursor/*.mdc` - Cursor-specific rules
-- **GitHub Copilot**: `.github/copilot-instructions.md` - GitHub Copilot rules
+## 工程结构
 
-### Customization Options
-These rules files are **starting points** - feel free to:
-- ✅ **Edit them** to match your team's coding standards
-- ✅ **Delete them** if you prefer different approaches
-- ✅ **Add your own** rules for other AI tools
-- ✅ **Update them** as new iOS APIs become available
-
-### What Makes These Rules Opinionated
-- **No ViewModels**: Embraces pure SwiftUI state management patterns
-- **Swift 6+ Concurrency**: Enforces modern async/await over legacy patterns
-- **iOS 16 compatibility**: Uses iOS 16-safe SwiftUI and Combine-based observation APIs
-- **Testing First**: Promotes Swift Testing framework over XCTest
-- **Performance Focus**: Emphasizes @Observable over @Published for better performance
-
-**Note for AI assistants**: You MUST read the relevant rules files before making changes to ensure consistency with project standards.
-
-## Project Architecture
-
-```
-KumoneIOS/
-├── KumoneIOS.xcworkspace/              # Open this file in Xcode
-├── KumoneIOS.xcodeproj/                # App shell project
-├── KumoneIOS/                          # App target (minimal)
-│   ├── Assets.xcassets/                # App-level assets (icons, colors)
-│   ├── KumoneIOSApp.swift              # App entry point
-│   └── KumoneIOS.xctestplan            # Test configuration
-├── KumoneIOSPackage/                   # 🚀 Primary development area
-│   ├── Package.swift                   # Package configuration
-│   ├── Sources/KumoneIOSFeature/       # Your feature code
-│   └── Tests/KumoneIOSFeatureTests/    # Unit tests
-└── KumoneIOSUITests/                   # UI automation tests
+```text
+ios/
+├── Config/                         # XCConfig、Info.plist 与权限配置
+├── KumoneIOS.xcworkspace/          # 推荐使用此文件打开工程
+├── KumoneIOS.xcodeproj/            # iOS App 外壳工程
+├── KumoneIOS/                      # App 入口、图标和颜色资源
+├── KumoneIOSPackage/               # iOS 功能桥接 Package
+└── KumoneIOSUITests/               # UI 自动化测试
 ```
 
-## Key Architecture Points
+主要业务代码位于仓库根目录的 `Sources/Kumone/`，由 `KumoneIOSPackage` 引入。
 
-### Workspace + SPM Structure
-- **App Shell**: `KumoneIOS/` contains minimal app lifecycle code
-- **Feature Code**: `KumoneIOSPackage/Sources/KumoneIOSFeature/` is where most development happens
-- **Separation**: Business logic lives in the SPM package, app target just imports and displays it
+## 构建
 
-### Buildable Folders (Xcode 16)
-- Files added to the filesystem automatically appear in Xcode
-- No need to manually add files to project targets
-- Reduces project file conflicts in teams
-
-## Development Notes
-
-### Code Organization
-Most development happens in `KumoneIOSPackage/Sources/KumoneIOSFeature/` - organize your code as you prefer.
-
-### Public API Requirements
-Types exposed to the app target need `public` access:
-```swift
-public struct NewView: View {
-    public init() {}
-    
-    public var body: some View {
-        // Your view code
-    }
-}
+```bash
+xcodebuild \
+  -workspace ios/KumoneIOS.xcworkspace \
+  -scheme KumoneIOS \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath build/DerivedData \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY='' \
+  build
 ```
 
-### Adding Dependencies
-Edit `KumoneIOSPackage/Package.swift` to add SPM dependencies:
-```swift
-dependencies: [
-    .package(url: "https://github.com/example/SomePackage", from: "1.0.0")
-],
-targets: [
-    .target(
-        name: "KumoneIOSFeature",
-        dependencies: ["SomePackage"]
-    ),
-]
+生成的 `.app` 位于：
+
+```text
+build/DerivedData/Build/Products/Release-iphoneos/KumoneIOS.app
 ```
 
-### Test Structure
-- **Unit Tests**: `KumoneIOSPackage/Tests/KumoneIOSFeatureTests/` (Swift Testing framework)
-- **UI Tests**: `KumoneIOSUITests/` (XCUITest framework)
-- **Test Plan**: `KumoneIOS.xctestplan` coordinates all tests
+将其放入 `Payload/` 目录并打包为 ZIP，即可得到供 TrollStore 安装的 IPA。
 
-## Configuration
+## 版本配置
 
-### XCConfig Build Settings
-Build settings are managed through **XCConfig files** in `Config/`:
-- `Config/Shared.xcconfig` - Common settings (bundle ID, versions, deployment target)
-- `Config/Debug.xcconfig` - Debug-specific settings  
-- `Config/Release.xcconfig` - Release-specific settings
-- `Config/Tests.xcconfig` - Test-specific settings
+以下位置的最低系统版本应保持一致：
 
-### Entitlements Management
-App capabilities are managed through a **declarative entitlements file**:
-- `Config/KumoneIOS.entitlements` - All app entitlements and capabilities
-- AI agents can safely edit this XML file to add HealthKit, CloudKit, Push Notifications, etc.
-- No need to modify complex Xcode project files
+- `Package.swift`
+- `ios/KumoneIOSPackage/Package.swift`
+- `ios/project.yml`
+- `ios/Config/Shared.xcconfig`
 
-### Asset Management
-- **App-Level Assets**: `KumoneIOS/Assets.xcassets/` (app icon, accent color)
-- **Feature Assets**: Add `Resources/` folder to SPM package if needed
+应用版本号和构建号由 `ios/Config/Shared.xcconfig` 中的 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 控制。
 
-### SPM Package Resources
-To include assets in your feature package:
-```swift
-.target(
-    name: "KumoneIOSFeature",
-    dependencies: [],
-    resources: [.process("Resources")]
-)
-```
+## 注意事项
 
-### Generated with XcodeBuildMCP
-This project was scaffolded using [XcodeBuildMCP](https://github.com/cameroncooke/XcodeBuildMCP), which provides tools for AI-assisted iOS development workflows.
+- iOS 16 兼容代码不得直接使用 iOS 17 的 Observation 注入方式。
+- 新增 SwiftUI API 时应检查可用系统版本，并提供 iOS 16 回退实现。
+- 构建成功不等于实机功能完整，发布前需要验证安装、登录、播放、歌词、后台音频和锁屏控制。
+- 本工程修改自 [missuo/kumone](https://github.com/missuo/kumone)。

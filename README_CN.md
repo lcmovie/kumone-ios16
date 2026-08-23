@@ -1,9 +1,3 @@
-<div align="right">
-
-[English](README.md) | **简体中文**
-
-</div>
-
 <div align="center">
 
 <img src="docs/icon.png" width="140" alt="Kumone" />

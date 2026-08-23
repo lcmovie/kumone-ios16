@@ -1,69 +1,63 @@
-<div align="right">
-
-**English** | [简体中文](README_CN.md)
-
-</div>
-
 <div align="center">
 
 <img src="docs/icon.png" width="140" alt="Kumone" />
 
 # Kumone iOS 16
 
-**Native NetEase Cloud Music client adapted for iOS 16**
+**适配 iOS 16 的原生网易云音乐客户端**
 
-[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#installation)
+[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#安装)
 [![Upstream](https://img.shields.io/badge/upstream-missuo%2Fkumone-black?logo=github)](https://github.com/missuo/kumone)
 [![License](https://img.shields.io/badge/license-LGPL--3.0--only-orange)](LICENSE)
 
 </div>
 
-## About this fork
+## 项目说明
 
-This project is modified from [missuo/kumone](https://github.com/missuo/kumone). It retains the main features of the upstream project while lowering the minimum iOS requirement from iOS 18 to **iOS 16.0**.
+本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
 
-The compatibility work replaces iOS 17 Observation state management with `ObservableObject` / `@Published`, substitutes iOS 17/18-only SwiftUI APIs, and validates the complete arm64 iPhoneOS build using Xcode 16.4.
+主要兼容改造包括：将 iOS 17 Observation 状态管理回退至 `ObservableObject` / `@Published`，替换 iOS 17/18 专属 SwiftUI API，并使用 Xcode 16.4 对 iPhoneOS arm64 目标进行完整构建。
 
-This repository focuses on the iOS 16-compatible edition. The original name, artwork, business logic, and upstream copyrights remain with the upstream author and contributors.
+本仓库专注于 iOS 16 兼容版本。项目名称、图标、业务实现及上游版权仍归原项目作者及对应贡献者所有。
 
-## Main features
+## 主要功能
 
-- NetEase Cloud Music QR-code login with local cookie persistence and refresh
-- Daily recommendations, playlists, radar playlists, charts, new albums, and artists
-- Personal FM, liked tracks, and scrobbling
-- AVPlayer playback with queue, shuffle, repeat-one, and repeat-all
-- Standard through Hi-Res quality selection with automatic fallback
-- Gray-track detection and third-party source matching
-- Immersive now-playing screen with synced and translated lyrics
-- Liked songs, playlists, albums, artists, recents, and cloud disk
-- Playlist creation, removal, subscription, and track management
-- Search across tracks, artists, albums, and playlists
-- Background audio and lock-screen / Control Center Now Playing integration
-- iPhone and iPad layouts with Simplified Chinese and English localization
+- 网易云音乐 App 扫码登录，Cookie 本地保存和自动续期
+- 每日推荐、推荐歌单、雷达歌单、排行榜、新碟和推荐歌手
+- 私人 FM / 私人漫游、红心歌曲与听歌打卡
+- AVPlayer 音频播放，支持播放队列、随机、单曲循环和列表循环
+- 标准至 Hi-Res 音质选择及不可用音质自动回落
+- 灰色歌曲识别和第三方音源匹配
+- 沉浸式播放页、同步歌词、歌词翻译与点击跳转
+- 我喜欢的音乐、创建/收藏歌单、收藏专辑、关注歌手、最近播放和音乐云盘
+- 新建、删除、收藏歌单，以及添加、移除和收藏歌曲
+- 综合、单曲、歌手、专辑和歌单搜索
+- 后台音频、锁屏和控制中心 Now Playing 控制
+- iPhone 与 iPad 界面，支持简体中文和英文
 
-## Device verification
+## 实机验证
 
-The release IPA has been verified by the user on real hardware:
+以下环境已由用户实机验证通过：
 
-- Device: iPhone 13
-- OS: iOS 16.0
-- Installation: TrollStore
-- Architecture: arm64
-- Result: installation, launch, and main features work successfully
+- 设备：iPhone 13
+- 系统：iOS 16.0
+- 安装方式：TrollStore
+- 架构：arm64
+- 结果：IPA 可正常安装、启动和使用主要功能
 
-Account, network, and NetEase API conditions may still affect login, recommendations, or source resolution.
+> 实机验证针对 Releases 中提供的 IPA。不同账号、网络环境和网易云接口状态可能影响登录、推荐或音源解析结果。
 
-## Installation
+## 安装
 
-1. Download `Kumone-iOS16-v0.2.3.ipa` from [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest).
-2. Open and install it with TrollStore on an iOS 16 device.
-3. Launch the app and scan the login QR code with NetEase Cloud Music.
+1. 从 [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest) 下载 `Kumone-iOS16-v0.2.3.ipa`。
+2. 在 iOS 16 设备上使用 TrollStore 打开并安装。
+3. 首次启动后使用网易云音乐 App 扫码登录。
 
-The IPA is an arm64 iPhoneOS build without a developer provisioning profile; TrollStore handles signing during installation.
+IPA 为未附带开发者描述文件的 arm64 iPhoneOS 构建，由 TrollStore 在安装时处理签名。
 
-## Building
+## 构建
 
-Requires macOS and Xcode 16.4 or a compatible version:
+要求 macOS、Xcode 16.4 或兼容版本：
 
 ```bash
 xcodebuild \
@@ -75,12 +69,17 @@ xcodebuild \
   build
 ```
 
-The iOS 16.0 deployment target is defined consistently in `Package.swift`, `ios/KumoneIOSPackage/Package.swift`, `ios/project.yml`, and `ios/Config/Shared.xcconfig`.
+工程的最低系统版本在以下位置统一设置为 iOS 16.0：
 
-## Upstream and license
+- `Package.swift`
+- `ios/KumoneIOSPackage/Package.swift`
+- `ios/project.yml`
+- `ios/Config/Shared.xcconfig`
 
-- Upstream: [missuo/kumone](https://github.com/missuo/kumone)
-- Compatibility baseline: Kumone `v0.2.3`
-- License: [LGPL-3.0-only](LICENSE), with the [GPL-3.0](COPYING) text included
+## 上游与协议
 
-For learning and personal use only. Music data and rights belong to NetEase Cloud Music and the respective source platforms.
+- 原项目：[missuo/kumone](https://github.com/missuo/kumone)
+- 当前兼容版本基线：Kumone `v0.2.3`
+- 本项目继续采用 [LGPL-3.0-only](LICENSE) 协议，并保留 [GPL-3.0](COPYING) 文本
+
+仅供学习和个人使用。音乐数据与版权归网易云音乐及对应音源平台所有。
