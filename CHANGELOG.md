@@ -6,6 +6,31 @@
 section the English bullets come first, followed by their Simplified Chinese
 counterparts. 段落格式：`## <版本号> - <日期>`，条目必须写成单行。
 
+## 0.2.5 - 2026-08-23
+
+### Added / 新增
+
+- Phone number + SMS code login, alongside QR (single-device iOS users no longer need a second phone) (#10)
+- QR login survives app switching: polling tolerates background network errors and resumes when you return — screenshot the QR, scan it from your photo library in the NetEase app, come back (#10)
+- iOS: Settings → About → Check for Updates looks up the latest GitHub release and links to it; README documents sideload install and update (#9)
+- 手机号 + 短信验证码登录，与扫码并列（iOS 单设备用户不再需要第二台手机）（#10）
+- 扫码登录支持切换 App：轮询容忍后台断网并在回到前台时续上 —— 截图二维码、去网易云 App 相册识别、再回来即可（#10）
+- iOS：设置 → 关于 → 检查更新 会查询 GitHub 最新版本并给出下载链接；README 补充侧载安装与更新说明（#9）
+
+### Fixed / 修复
+
+- The last song of a list (e.g. Daily Recommendations) could be hidden behind the player bar; pages now reserve the clearance explicitly instead of relying on safe-area padding, which was unreliable inside navigation stacks (#12)
+- Hovering the feature cards / shelf cards on Home no longer clips the enlarged card at the top and bottom (#11)
+- 列表最后一首（如每日推荐）可能被播放条遮住的问题；页面改为显式预留净空，不再依赖导航栈内不可靠的安全区内边距（#12）
+- 首页功能卡片 / 货架卡片 hover 放大时上下不再被裁切（#11）
+
+## 0.2.4 - 2026-08-23
+
+### Improved / 改进
+
+- Upstream lowers the deployment target from iOS 18 to iOS 17; this compatibility fork further backports the state layer and SwiftUI APIs to iOS 16
+- 上游将最低系统要求从 iOS 18 降至 iOS 17；本兼容分支进一步回退状态管理层和 SwiftUI API，使其支持 iOS 16
+
 ## 0.2.3 - 2026-08-22
 
 ### Fixed / 修复

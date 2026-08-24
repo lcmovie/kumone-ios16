@@ -54,6 +54,34 @@ enum AppAnimation {
 }
 
 extension View {
+    /// Keeps hover-scaled cards unclipped where the platform supports it.
+    @ViewBuilder
+    func compatScrollClipDisabled() -> some View {
+        #if os(iOS)
+        if #available(iOS 17.0, *) {
+            self.scrollClipDisabled()
+        } else {
+            self
+        }
+        #else
+        self.scrollClipDisabled()
+        #endif
+    }
+
+    /// Hides the toolbar background using the API available on each OS version.
+    @ViewBuilder
+    func compatHiddenToolbarBackground() -> some View {
+        #if os(iOS)
+        if #available(iOS 18.0, *) {
+            self.toolbarBackgroundVisibility(.hidden, for: .automatic)
+        } else {
+            self.toolbarBackground(.hidden, for: .navigationBar)
+        }
+        #else
+        self.toolbarBackgroundVisibility(.hidden, for: .automatic)
+        #endif
+    }
+
     /// Glass background with a graceful material fallback on macOS 15.
     @ViewBuilder
     func compatGlass(interactive: Bool = false, in shape: some Shape) -> some View {

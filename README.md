@@ -22,7 +22,8 @@
 
 ## 主要功能
 
-- 网易云音乐 App 扫码登录，Cookie 本地保存和自动续期
+- 网易云音乐 App 扫码登录、手机号短信验证码登录，Cookie 本地保存和自动续期
+- 单设备扫码登录支持切换 App 后恢复轮询
 - 每日推荐、推荐歌单、雷达歌单、排行榜、新碟和推荐歌手
 - 私人 FM / 私人漫游、红心歌曲与听歌打卡
 - AVPlayer 音频播放，支持播放队列、随机、单曲循环和列表循环
@@ -43,17 +44,19 @@
 - 系统：iOS 16.0
 - 安装方式：TrollStore
 - 架构：arm64
-- 结果：IPA 可正常安装、启动和使用主要功能
+- 结果：v0.2.3 IPA 可正常安装、启动和使用主要功能；v0.2.5 待本次测试确认
 
 > 实机验证针对 Releases 中提供的 IPA。不同账号、网络环境和网易云接口状态可能影响登录、推荐或音源解析结果。
 
 ## 安装
 
-1. 从 [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest) 下载 `Kumone-iOS16-v0.2.3.ipa`。
+1. 从 [Releases](https://github.com/lcmovie/kumone-ios16/releases/latest) 下载 `Kumone-iOS16-v0.2.5.ipa`。
 2. 在 iOS 16 设备上使用 TrollStore 打开并安装。
 3. 首次启动后使用网易云音乐 App 扫码登录。
 
 IPA 为未附带开发者描述文件的 arm64 iPhoneOS 构建，由 TrollStore 在安装时处理签名。
+
+设置 → 关于 → **检查更新** 会查询本兼容仓库的最新版本并提供下载链接；下载新 IPA 后覆盖安装即可保留登录状态和设置。
 
 ## 构建
 
@@ -79,7 +82,7 @@ xcodebuild \
 ## 上游与协议
 
 - 原项目：[missuo/kumone](https://github.com/missuo/kumone)
-- 当前兼容版本基线：Kumone `v0.2.3`
+- 当前兼容版本基线：Kumone `v0.2.5`
 - 本项目继续采用 [LGPL-3.0-only](LICENSE) 协议，并保留 [GPL-3.0](COPYING) 文本
 
 仅供学习和个人使用。音乐数据与版权归网易云音乐及对应音源平台所有。
