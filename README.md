@@ -14,9 +14,9 @@
 
 ## 项目说明
 
-##本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
+## 本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
 
-##自 [missuo/kumone](https://github.com/missuo/kumone)，已在0.3.0版本上支持ios16.故本项目停止更新
+## 自 [missuo/kumone](https://github.com/missuo/kumone)，已在0.3.0版本上支持ios16.故本项目停止更新
 
 
 ## 主要功能
