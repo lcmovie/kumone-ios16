@@ -14,11 +14,10 @@
 
 ## 项目说明
 
-本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
+##本项目修改自 [missuo/kumone](https://github.com/missuo/kumone)，在保留原项目主要功能的基础上，将 iOS 最低系统要求由 iOS 18 降至 **iOS 16.0**。
 
-主要兼容改造包括：将 iOS 17 Observation 状态管理回退至 `ObservableObject` / `@Published`，替换 iOS 17/18 专属 SwiftUI API，并使用 Xcode 16.4 对 iPhoneOS arm64 目标进行完整构建。
+##自 [missuo/kumone](https://github.com/missuo/kumone)，已在0.3.0版本上支持ios16.故本项目停止更新
 
-本仓库专注于 iOS 16 兼容版本。项目名称、图标、业务实现及上游版权仍归原项目作者及对应贡献者所有。
 
 ## 主要功能
 
